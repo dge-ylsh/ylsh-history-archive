@@ -37,6 +37,10 @@ th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}
 .hint{color:var(--mute);font-size:13px}
 figure{margin:0}
 figcaption{font-size:14px;line-height:1.5;margin-top:6px}
+.timeline button{font:inherit;padding:4px 10px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:3px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+.classbtn,.back{font:inherit;padding:4px 10px;margin-top:4px;border:1px solid var(--accent);background:var(--card);color:var(--accent);border-radius:4px;cursor:pointer}
+.classphoto{display:block;margin:0 0 16px}
+.classphoto img{display:block;max-width:100%;max-height:75vh;margin:0 auto}
 .locked>header,.locked>.notice,.locked>main{display:none}
 #gate{max-width:360px;margin:18vh auto;padding:0 24px;text-align:center}
 #gate button{font:inherit;padding:9px 18px;cursor:pointer}

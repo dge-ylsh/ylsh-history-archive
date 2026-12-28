@@ -32,8 +32,30 @@ function open(...content) {
 // 主表裡已整理（含部分）的學年度
 const arranged = () => D.books.filter(b => b.done === '完成' || b.done === '部分').map(b => b.y).sort((a, b) => a - b);
 
+// 高三班級合照
+function classPhoto(src, alt) {
+  const img = el('img', D.public ? { alt } : { src, alt });
+  const a = el('a', { class: 'classphoto', href: D.public ? '' : src, target: '_blank', rel: 'noopener' }, img);
+  if (D.public) {
+    img.onload = () => { a.href = img.src; };  // 解密後才有可開啟的原圖
+    window.loadPhoto(img, src);
+  }
+  return a;
+}
+function showClass(p, y) {
+  open(
+    el('button', { class: 'back', onclick: () => showPerson(p) }, `← 回到 ${p.name}`),
+    el('h2', {}, `${y} 學年度班級合照`),
+    ...p.classes[y].flatMap(c => [
+      el('h3', {}, `${c.cls} 班／導師 ${p.name}`),
+      ...c.photos.map((src, i) => classPhoto(src, `${y} 學年度 ${c.cls} 班合照 ${i + 1}`))]),
+    el('p', { class: 'hint' }, '點照片可開啟原圖。合照含學生，僅供校內檢視，請勿轉傳。'));
+}
+
 function showPerson(p) {
   const ys = years(p);
+  const has = y => Boolean(p.classes && p.classes[y]);
+  const classNames = y => p.classes[y].map(c => c.cls).join('、');
   const jobsOf = y => p.jobs.filter(j => j.y === y);
   const homeroom = ys.filter(y => jobsOf(y).some(j => j.cls || j.dept.includes('導師') || j.title.includes('導師'))).length;
   const stat = (n, label) => el('div', { class: 'stat' }, el('b', {}, String(n)), el('span', {}, label));
@@ -45,8 +67,10 @@ function showPerson(p) {
       stat(ys.length, '個入冊年度'), stat(`${ys[0]}–${ys.at(-1)}`, '首次–最後入冊（學年度）'), stat(homeroom, '年擔任導師')),
     el('p', {}, `曾列名：${depts.join('、')}`),
     el('h3', {}, '任職年度統計'),
-    el('div', { class: 'timeline' }, ...arranged().map(y => el('span', { class: ys.includes(y) ? 'on' : '', title: jobsOf(y).map(role).join('；') || '未列名' }, String(y)))),
-    el('p', { class: 'hint' }, '深色＝該年紀念冊有列名。只計已整理的冊別，不代表到職或離職年。'),
+    el('div', { class: 'timeline' }, ...arranged().map(y => has(y)
+      ? el('button', { class: 'on photo', title: `看 ${classNames(y)} 班合照`, onclick: () => showClass(p, y) }, String(y))
+      : el('span', { class: ys.includes(y) ? 'on' : '', title: jobsOf(y).map(role).join('；') || '未列名' }, String(y)))),
+    el('p', { class: 'hint' }, '深色＝該年紀念冊有列名。只計已整理的冊別，不代表到職或離職年。' + (p.classes ? '有底線的年度可點選，看高三導師班合照。' : '')),
     el('h3', {}, '歷年照片與職務'),
     el('div', { class: 'grid' }, ...ys.map(y => {
       const f = p.photos.find(f => f.y === y && f.file) || p.photos.find(f => f.y === y);
@@ -54,6 +78,7 @@ function showPerson(p) {
         picture(f && f.file, `${p.name} ${y} 學年度`, '尚無照片'),
         el('figcaption', {}, el('a', { href: `books.html?y=${y}` }, `${y} 學年度`),
           ...jobsOf(y).map(j => el('div', {}, role(j))),
+          has(y) ? el('button', { class: 'classbtn', onclick: () => showClass(p, y) }, `${classNames(y)} 班合照`) : null,
           f && !f.file && f.cloud ? el('a', { href: f.cloud, target: '_blank', rel: 'noopener' }, '雲端原檔') : null));
     })));
 }
