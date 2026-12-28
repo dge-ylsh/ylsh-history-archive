@@ -88,7 +88,7 @@ function showAlbum(p) {
   };
   strip.onscroll = arrows;
   const rail = el('nav', { class: 'al-rail', 'aria-label': '學年度' },
-    D.share ? null : el('a', { class: 'al-back', href: '#' }, '← 回展廳'), prev, strip, next,
+    el('a', { class: 'al-back', href: '#' }, '← 回展廳'), prev, strip, next,
     el('button', { class: 'al-latest', onclick: () => jump(ys.at(-1)) }, '最近年度 »'));
   const share = el('button', { class: 'al-share', onclick: async () => {
     try { await navigator.clipboard.writeText(location.href); share.textContent = '已複製連結'; }
@@ -276,5 +276,4 @@ function booksPage() {
 }
 
 if (document.body.dataset.page === 'teachers') teachers();
-if (D.share) showAlbum(D.people.find(p => p.id === D.share));  // 專屬連結：直接開本人紀念冊
 if (document.body.dataset.page === 'books') booksPage();
