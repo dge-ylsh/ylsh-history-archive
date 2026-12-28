@@ -1,4 +1,4 @@
-:root{--bg:#f8f6f1;--card:#fff;--ink:#20302a;--mute:#6b746f;--line:#e2ddd2;--accent:#8c3b2a}
+:root{--bg:#fdf8ee;--card:#fffdf8;--ink:#4b3a2b;--mute:#8a7763;--line:#ead9bd;--accent:#b4602f}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei",sans-serif}
 a{color:var(--accent)}
@@ -41,6 +41,95 @@ figcaption{font-size:14px;line-height:1.5;margin-top:6px}
 .classbtn,.back{font:inherit;padding:4px 10px;margin-top:4px;border:1px solid var(--accent);background:var(--card);color:var(--accent);border-radius:4px;cursor:pointer}
 .classphoto{display:block;margin:0 0 16px}
 .classphoto img{display:block;max-width:100%;max-height:75vh;margin:0 auto}
+
+html{scroll-behavior:smooth}
+.in-album{background:#fdf8ee;color:#4b3a2b}
+.in-album>header,.in-album>.notice,.in-album>main{display:none}
+.al-rail{position:sticky;top:0;z-index:2;display:flex;gap:6px;align-items:center;padding:10px 20px;background:#fffaf0f2;border-bottom:1px solid #ead9bd}
+.al-back{flex:none;margin-right:14px;color:#b4602f;text-decoration:none}
+.al-years button{flex:none;font:inherit;font-size:14px;line-height:1.3;padding:4px 12px;white-space:nowrap;background:none;color:#8a7763;border:1px solid transparent;border-radius:10px;cursor:pointer}
+.al-years button b,.al-years button small{display:block}
+.al-years button small{font-size:11px}
+.al-years button.has{color:#4b3a2b;border-color:#dcc39a}
+.al-years button.now{background:#b4602f;border-color:#b4602f;color:#fff;font-weight:700}
+.al-cover{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;background:linear-gradient(#fdf8ee 0,#fdf8eef2 46%,#fdf8ee99 72%,#fdf8ee22 100%),url(scenery/front.jpg) bottom center/100% auto no-repeat,#fdf8ee;padding-bottom:33vw!important}
+.al-cover h1{margin:6px 0;font-size:clamp(28px,5vw,46px);letter-spacing:.08em}
+.al-cover p{margin:4px 0}
+.al-kicker{color:#b4602f;letter-spacing:.3em;font-size:13px}
+.al-corners{position:relative;width:200px;margin-bottom:26px;padding:10px}
+.al-corners::before,.al-corners::after{content:'';position:absolute;width:34px;height:34px;border:3px solid #b4602f}
+.al-corners::before{top:0;left:0;border-right:0;border-bottom:0}
+.al-corners::after{bottom:0;right:0;border-left:0;border-top:0}
+.al-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 40px;margin:22px 0}
+.al-stats b{display:block;font:700 34px/1.2 "Noto Serif TC",serif;color:#b4602f}
+.al-stats span{font-size:13px;color:#8a7763}
+.al-share{font:inherit;padding:9px 22px;background:none;color:#b4602f;border:1px solid #b4602f;border-radius:24px;cursor:pointer}
+.al-year{display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px;max-width:1160px;margin:0 auto;padding:64px 24px;border-top:1px solid #ead9bd;scroll-margin-top:66px;opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.al-year.seen{opacity:1;transform:none}
+.al-side{position:sticky;top:86px;align-self:start}
+.al-side h2{margin:0 0 12px;font-size:52px;color:#b4602f;line-height:1}
+.al-side h2 small{font-size:14px;margin-left:8px;color:#8a7763}
+#album .frame{background:#fff;padding:10px;box-shadow:0 14px 34px #8a5a2a2e,0 2px 6px #8a5a2a24}
+#album .pic{background:#f1e8d8}
+.al-label{margin-top:18px;padding:8px 12px;border-left:2px solid #b4602f;font-size:14px;color:#6d5844}
+.al-main article{margin-bottom:46px}
+.al-main h3{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:24px}
+.al-main h3 small{font-size:14px;color:#8a7763}
+.tag{font:700 13px/1 sans-serif;padding:6px 10px;background:#b4602f;color:#fff;border-radius:3px}
+.tag.sub{background:none;color:#b4602f;box-shadow:inset 0 0 0 1px #b4602f}
+.al-main figure{width:fit-content;max-width:100%;margin:0 auto 30px}
+#album .classphoto{margin:0}
+#album .classphoto img{max-height:70vh;min-width:120px;min-height:80px}
+.al-main figcaption{text-align:center;color:#8a7763;margin-top:10px}
+.al-empty{margin:40px 0;padding:36px;border:1px dashed #e2cca6;color:#8a7763;text-align:center}
+.al-foot{text-align:center;color:#8a7763;font-size:13px;padding:40px 20px}
+@media(max-width:720px){.al-year{grid-template-columns:1fr;gap:24px;padding:40px 16px}.al-side{position:static;width:200px;margin:0 auto}.al-stats{gap:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.al-year{opacity:1;transform:none;transition:none}}
+.al-years{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;position:relative;scrollbar-width:none}
+.al-rail{background:#fffaf0;box-shadow:0 4px 18px #8a5a2a1a}
+#album .al-main .al-staff{width:100%;margin-bottom:46px}
+.al-staff .classphoto img{width:100%;height:auto}
+.al-arrow{flex:none;width:32px;height:40px;font:700 22px/1 sans-serif;background:none;color:#b4602f;border:1px solid #dcc39a;border-radius:8px;cursor:pointer}
+.al-arrow:disabled{opacity:.25;cursor:default}
+.al-latest{flex:none;font:inherit;font-size:13px;height:40px;padding:0 12px;background:none;color:#b4602f;border:1px solid #b4602f;border-radius:8px;cursor:pointer;white-space:nowrap}
+.al-roster{display:flex;align-items:center;gap:14px;margin:0 auto 46px;font:inherit;padding:11px 26px;background:none;color:#b4602f;border:1px solid #b4602f;border-radius:28px;cursor:pointer}
+.al-roster:hover{background:#b4602f;color:#fff}
+.al-roster small{opacity:.75}
+#album .al-main .al-staff{margin-bottom:18px}
+.roster h3{margin:22px 0 10px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.roster h3 small{font-size:13px;margin-left:10px;color:var(--mute)}
+.roster ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.roster li{padding:6px 10px;border:1px solid var(--line);border-radius:4px}
+.roster li b{display:block}
+.roster li span{font-size:13px;color:var(--mute)}
+.in-album dialog{--bg:#fffaf0;--ink:#4b3a2b;--line:#e2cca6;--mute:#8a7763}
+.in-album dialog .close{background:none;color:#b4602f;border:1px solid #b4602f;border-radius:4px;padding:4px 14px}
+.roster li.me{border-color:#b4602f;background:#f6dfae88}
+@media(max-width:720px){.al-rail{padding:8px;gap:4px}.al-back{margin-right:4px;font-size:13px}.al-latest{display:none}}
+.al-kicker{font-size:15px}
+.al-thanks{font-size:17px;color:#6d5844}
+.al-blessing{text-align:center;font:600 clamp(18px,2.4vw,24px)/2 "Noto Serif TC",serif;color:#4b3a2b;padding:80px 20px 34vw;background:linear-gradient(#fdf8ee 0,#fdf8eee6 40%,#fdf8ee55 100%),url(scenery/garden.jpg) bottom center/100% auto no-repeat}
+.al-blessing p{margin:0;text-shadow:0 0 12px #fdf8ee,0 0 4px #fdf8ee}
+.al-blessing p:last-child{color:#b4602f}
+
+.hall-hero{text-align:center;padding:56px 20px 96px;margin:-8px 0 24px;border-radius:14px;background:linear-gradient(#fdf8ee 0,#fdf8eee8 55%,#fdf8ee55 100%),url(scenery/garden.jpg) center 70%/cover no-repeat}
+.hall-hero h1{margin:4px 0 8px;font-size:clamp(28px,5vw,44px);letter-spacing:.1em}
+.hall-hero p{margin:0;text-shadow:0 0 10px #fdf8ee}
+.hall-hero p:first-child{color:var(--accent);letter-spacing:.3em;font-size:14px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.chip{font:inherit;font-size:14px;padding:5px 14px;border-radius:20px;cursor:pointer;background:var(--card);color:var(--ink);border:1px solid hsl(var(--h) var(--s) 72%)}
+.chip small{margin-left:6px;color:var(--mute)}
+.chip[aria-pressed=true]{background:hsl(var(--h) var(--s) 38%);border-color:hsl(var(--h) var(--s) 38%);color:#fff}
+.chip[aria-pressed=true] small{color:#fff}
+.hall-group{margin:36px 0}
+.hall-group h2{display:flex;align-items:baseline;gap:12px;padding:0 0 8px 14px;margin:0 0 18px;border-left:6px solid hsl(var(--h) var(--s) 55%);border-bottom:1px solid var(--line)}
+.hall-group h2 small{font-size:14px;color:var(--mute);font-family:sans-serif}
+.hall-group .card{background:var(--card);padding:10px 10px 12px;border-radius:8px;box-shadow:0 8px 22px #8a5a2a1f;text-align:center;transition:transform .2s,box-shadow .2s;content-visibility:auto;contain-intrinsic-size:auto 300px}
+.hall-group .card:hover{transform:translateY(-4px);box-shadow:0 16px 30px #8a5a2a33}
+.hall-group .card .when{display:block;margin-top:4px;font-size:13px}
+.card .sub-tag{color:hsl(var(--h) var(--s) 30%)}
+.sub-tag{display:inline-block;padding:1px 12px;border-radius:12px;font-size:13px;background:hsl(var(--h) var(--s) 92%);color:hsl(var(--h) var(--s) 30%);border:1px solid hsl(var(--h) var(--s) 78%)}
+@media(prefers-reduced-motion:reduce){.hall-group .card{transition:none}}
 .locked>header,.locked>.notice,.locked>main{display:none}
 #gate{max-width:360px;margin:18vh auto;padding:0 24px;text-align:center}
 #gate button{font:inherit;padding:9px 18px;cursor:pointer}
